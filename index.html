@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#152a29"><title>Lost Tide — выживание на острове</title>
+<link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head>
+<body>
+<div class="app">
+<header><div class="brand"><span class="brand-icon">✦</span><div><strong>LOST TIDE</strong><small>ISLAND SURVIVAL</small></div></div><div class="day"><span id="sun">☀</span><b id="day">День 1</b><span id="time">08:00</span></div><div class="header-buttons"><button id="musicToggle" title="Выключить музыку" aria-label="Выключить музыку" aria-pressed="true">♫</button><button id="save" title="Сохранить">▣ <span>Сохранить</span></button><button id="pause" title="Пауза">Ⅱ</button></div></header>
+<main>
+<section class="game-zone">
+<div class="healthbar"><div class="stat"><span class="heart">♥</span><div><label>Здоровье <span id="hpval">100</span></label><div class="track"><i id="hp"></i></div></div></div><div class="stat"><span class="food">◆</span><div><label>Сытость <span id="foodval">100</span></label><div class="track"><i id="food"></i></div></div></div><div class="stat"><span class="water">♦</span><div><label>Жажда <span id="waterval">100</span></label><div class="track"><i id="water"></i></div></div></div></div>
+<div class="game-frame"><canvas id="game" width="672" height="416" aria-label="Игровое поле: остров, персонаж и предметы"></canvas><div class="mapbox"><canvas id="minimap" width="112" height="80"></canvas><span>ОСТРОВ</span></div><div id="hint" class="hint"></div><div id="toast" class="toast" role="status"></div>
+<div id="overlay" class="overlay"><div class="modal"><div class="emblem">✦</div><div class="eyebrow">ОДИНОЧНОЕ ПРИКЛЮЧЕНИЕ</div><h1 id="modalTitle">LOST<br>TIDE</h1><p id="modalText">После кораблекрушения ты оказался на необитаемом острове. Собери ресурсы, построй плот и найди путь домой.</p><button class="primary" id="start">Начать приключение <span>→</span></button><button id="continue" class="secondary" hidden>Продолжить игру</button><small id="modalTip">WASD / стрелки · L Shift — быстро · E — действие</small></div></div>
+</div>
+<div class="touch"><div class="dpad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div><button id="sprint" class="sprint" aria-pressed="false">Быстрый шаг</button><button id="action" class="primary action">Действие / E</button></div>
+<div class="under"><span><kbd>W A S D</kbd> Движение</span><span><kbd>L Shift</kbd> Быстрый шаг</span><span><kbd>E</kbd> Взаимодействие</span><span><kbd>Esc</kbd> Пауза</span><span class="autosave" id="saveStatus">● Автосохранение</span></div>
+<div class="journal"><div class="section-title"><span>✦</span><h2>Дневник выжившего</h2></div><div id="log" aria-live="polite"></div></div>
+</section>
+<aside>
+<div class="quest"><div class="section-title"><span>⚑</span><h2>Путь домой</h2><small id="questcount">0/4</small></div><p>Построй плот на восточном берегу и отправляйся в море.</p><div class="questtrack"><i id="questprogress"></i></div><div id="quests"></div></div>
+<div class="panel"><div class="section-title"><span>▦</span><h2>Рюкзак</h2><small>РЕСУРСЫ</small></div><div class="inventory" id="inventory"></div><div class="consume"><button id="eat">Съесть ягоды</button><button id="drink">Выпить кокос</button></div></div>
+<div class="panel craft-panel"><div class="section-title"><span>✧</span><h2>Мастерская</h2></div><div class="recipes" id="recipes"></div></div>
+</aside>
+</main><footer>LOST TIDE <span>•</span> Оригинальная браузерная игра <span>•</span> Сохранение на устройстве</footer></div>
+<audio id="adventureMusic" src="adventure.mp3" preload="none" loop></audio>
+</body></html>
